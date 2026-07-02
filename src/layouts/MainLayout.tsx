@@ -19,7 +19,20 @@ function MainLayout() {
   const shellRef = useRef<HTMLDivElement | null>(null); // 🎯 建立鎖定最外層容器的指標
   
   // 2. 在父元件宣告語系狀態，預設為中文 "zh"[cite: 11]
-  const [currentLang, setCurrentLang] = useState<"zh" | "en">("zh"); //[cite: 11]
+  const [currentLang, setCurrentLang] = useState<"zh" | "en">(() => {
+    const profileStr = localStorage.getItem("customer_profile");
+    if (profileStr) {
+      try {
+        const profile = JSON.parse(profileStr);
+        // 假設 TW 為台灣，其他國家預設為英文
+        return profile.country_code === "TW" ? "zh" : "en";
+      } catch (e) {
+        console.log(e)
+        return "zh";
+      }
+    }
+    return "zh";
+  });
 
   // 3. 自動根據路徑與語系抓出正確的標題字串[cite: 11]
   const titleObj = pageTitles[location.pathname] ?? { zh: "專屬導遊", en: "Pocket AI Guide" }; //[cite: 11]
