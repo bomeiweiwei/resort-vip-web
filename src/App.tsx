@@ -6,6 +6,7 @@ import GuidePage from "./pages/GuidePage";
 import MapPage from "./pages/MapPage";
 import LoginPage from "./pages/LoginPage";
 import VipLoginPage from "./pages/VipLoginPage";
+import LogoutPage from "./pages/LogoutPage";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import GoogleMapPage from "./pages/GoogleMapPage";
 
@@ -17,6 +18,7 @@ function App() {
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/vip-login" element={<VipLoginPage />} />
+      <Route path="/logout" element={<LogoutPage />} />
       
       <Route element={<ProtectedRoute />}>
         <Route path="/" element={<MainLayout />}>
