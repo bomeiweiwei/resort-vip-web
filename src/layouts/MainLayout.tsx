@@ -56,8 +56,10 @@ function MainLayout() {
   };
 
   // 🎯 核心監聽：登入完成後，只要房客首次在網頁進行點擊 (Click) 或 觸控 (Touch)，立即啟動全螢幕隱藏網址列
+  // 僅限行動裝置（寬度 <= 768px，對齊全站響應式斷點）；桌機操作不自動全螢幕
   useEffect(() => {
     const handleUserInteraction = () => {
+      if (window.innerWidth > 768) return;
       triggerFullscreen();
       // 安全卸載：只要成功觸發一次互動解鎖，立即移除監聽器防止干擾房客正常的點擊元件操作
       window.removeEventListener("click", handleUserInteraction);
